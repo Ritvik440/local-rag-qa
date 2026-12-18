@@ -1,35 +1,24 @@
-## 💻 Local Lllama-3.1 with RAG
-Streamlit app that allows you to chat with any webpage using local Llama-3.1 and Retrieval Augmented Generation (RAG). This app runs entirely on your computer, making it 100% free and without the need for an internet connection.
+# Local RAG Q&A
+
+Ask questions about any webpage using a fully local LLM. Nothing is sent to a paid API.
+
+## What I changed
+- Reconfigured the pipeline to run Llama 3.2 so it works on an 8 GB RAM laptop
+- Debugged embedding failures and moved embeddings to nomic-embed-text, since Llama 3.2 cannot create embeddings
 
 
-### Features
-- Input a webpage URL
-- Ask questions about the content of the webpage
-- Get accurate answers using RAG and the Llama-3.1 model running locally on your computer
+## How it works
+Webpage -> split into chunks -> embeddings -> find chunks closest to the question -> Llama 3.2 answers from those chunks
 
-### How to get Started?
+## Run it
+1. Install [Ollama](https://ollama.com/download)
+2. ollama pull llama3.2
+3. ollama pull nomic-embed-text
+4. pip install -r requirements.txt
+5. streamlit run llama3.1_local_rag.py
 
-1. Clone the GitHub repository
+## Roadmap
+PDF upload, source passages shown with each answer, a "not found" reply, an accuracy test, a nicer interface
 
-```bash
-git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
-cd awesome-llm-apps/rag_tutorials/llama3.1_local_rag
-```
-2. Install the required dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-3. Run the Streamlit App
-```bash
-streamlit run llama3.1_local_rag.py
-```
-
-### How it Works?
-
-- The app loads the webpage data using WebBaseLoader and splits it into chunks using RecursiveCharacterTextSplitter.
-- It creates Ollama embeddings and a vector store using Chroma.
-- The app sets up a RAG (Retrieval-Augmented Generation) chain, which retrieves relevant documents based on the user's question.
-- The Llama-3.1 model is called to generate an answer using the retrieved context.
-- The app displays the answer to the user's question.
-
+## Acknowledgements
+Started from `rag_tutorials/llama3.1_local_rag` in [awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) (Apache-2.0).
