@@ -28,7 +28,7 @@ if webpage_url:
         splits = text_splitter.split_documents(docs)
 
         # 2. Index this page in its own collection so retrieval uses only its chunks.
-        embeddings = OllamaEmbeddings(model=ollama_model, base_url=ollama_endpoint)
+        embeddings = OllamaEmbeddings(model="nomic-embed-text", base_url=ollama_endpoint)
         new_index = Chroma(
             collection_name=f"webpage-{uuid4().hex}",
             embedding_function=embeddings,
