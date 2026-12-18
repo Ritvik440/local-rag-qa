@@ -14,7 +14,7 @@ st.caption("This app allows you to chat with a webpage using local llama3 and RA
 webpage_url = st.text_input("Enter Webpage URL", type="default")
 # Connect to Ollama
 ollama_endpoint = "http://127.0.0.1:11434"
-ollama_model = "llama3.1"
+ollama_model = "llama3.2"
 ollama = ChatOllama(model=ollama_model, base_url=ollama_endpoint)
 
 if webpage_url:
